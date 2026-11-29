@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi validasi ide produk digital untuk KIK LKPD 6.">
+  <title>Validasi Ide | KIK LKPD 6</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Validasi Ide, beranda">
+      <div class="brand-icon">VI</div>
+      <div><h1>Validasi Ide</h1><p>Kreativitas, Inovasi &amp; Kewirausahaan</p></div>
+    </a>
+    <button id="resetBtn" class="btn btn-outline" type="button">Reset Data</button>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow">KELOMPOK 13 · KIK · LKPD 6</span>
+      <h2>Temukan ide yang paling layak dikembangkan.</h2>
+      <p>Berikan skor Feasibility dan Impact untuk setiap ide, lalu gunakan hasil analisis untuk menentukan prioritas.</p>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan">
+      <article class="stat-card"><span>Total Ide</span><strong id="ideaCount">10</strong><small>Ide yang dievaluasi</small></article>
+      <article class="stat-card"><span>Prioritas Utama</span><strong id="priorityCount">10</strong><small>Feasibility dan Impact tinggi</small></article>
+      <article class="stat-card"><span>Skor Tertinggi</span><strong id="highestScore">10/10</strong><small>Total skor terbaik</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="eyebrow">01 / INPUT DATA</span><h2>Penilaian Ide</h2><p>Gunakan skala 1–5. Perubahan skor akan langsung dihitung.</p></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No.</th><th>Nama Ide</th><th>Feasibility</th><th>Impact</th><th>Total</th><th>Quadrant</th></tr></thead>
+          <tbody id="ideaTable"></tbody>
+        </table>
+      </div>
+      <p class="note">Aturan: skor 4–5 = Tinggi, skor 1–3 = Rendah. Total = Feasibility + Impact.</p>
+    </section>
+
+    <section class="charts-grid">
+      <article class="panel"><span class="eyebrow">02 / MATRIKS</span><h2>Feasibility vs. Impact</h2><p class="muted">Setiap titik mewakili satu ide.</p><div class="chart-box"><canvas id="matrixChart" aria-label="Grafik Feasibility vs Impact"></canvas></div></article>
+      <article class="panel"><span class="eyebrow">03 / PERBANDINGAN</span><h2>Total Skor Ide</h2><p class="muted">Bandingkan jumlah skor setiap ide.</p><div class="chart-box"><canvas id="scoreChart" aria-label="Grafik total skor"></canvas></div></article>
+    </section>
+
+    <section class="panel priority-panel"><span class="eyebrow">04 / HASIL ANALISIS</span><h2>Ide Prioritas</h2><div id="priorityResult"></div></section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="eyebrow">05 / LAPORAN</span><h2>Laporan Hasil Validasi</h2><p>Ringkasan berdasarkan skor yang tersimpan saat ini.</p></div></div>
+      <div id="reportSummary"></div>
+      <div class="actions"><button id="csvBtn" class="btn btn-outline" type="button">Ekspor CSV</button><button id="printBtn" class="btn btn-primary" type="button">Cetak / Simpan PDF</button></div>
+      <p id="saveStatus" class="note" aria-live="polite">Data tersimpan di browser.</p>
+    </section>
+    <footer><p>KIK · LKPD 6 — Validasi Ide Produk Digital</p><p>Data disimpan secara lokal di browser perangkat ini.</p></footer>
+  </main>
+</body>
+</html>
